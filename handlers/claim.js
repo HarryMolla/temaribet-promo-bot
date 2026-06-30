@@ -17,17 +17,28 @@ module.exports = (bot) => {
 
         }
 
-        return ctx.reply(
+const { Markup } = require("telegraf");
+
+return ctx.reply(
 
 `🎉 Congratulations!
 
 Here is your promo code:
 
-${process.env.PROMO_CODE}
+🎁 ${process.env.PROMO_CODE}
 
-Thank you for joining!`
+Click the button below to use your promo code on Temari Bet.`,
 
-        );
+Markup.inlineKeyboard([
+    [
+        Markup.button.url(
+            "🌐 Use Promo Code",
+            "https://www.temaribet.net/"
+        )
+    ]
+])
+
+);
 
     });
 
